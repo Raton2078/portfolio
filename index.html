@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofiane Fernandes – Portfolio BTS SIO SISR</title>
+<meta name="description" content="Portfolio de Sofiane Fernandes, étudiant en BTS SIO option SISR, en recherche d'alternance en systèmes, réseaux et cybersécurité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4f6;--surface:#fff;--ink:#12202b;--muted:#51626f;--line:#cfd8de;--accent:#0b6e6e;--accent-ink:#fff;--warn:#b4531a;--soft:#dff0ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171d;--surface:#16232b;--ink:#e8eff3;--muted:#9fb1bd;--line:#2a3b46;--accent:#5fd0c4;--accent-ink:#06201d;--warn:#f0a070;--soft:#173a38}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.logo{font:800 1.15rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.97rem}
+nav a:hover{color:var(--accent)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:12px;font-weight:800}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 32px}
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.role{font:500 1.2rem "Bricolage Grotesque",sans-serif;color:var(--accent);margin:14px 0 18px}
+.hero p{max-width:52ch;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{opacity:.88}
+.topo{width:100%;height:auto}
+.topo line{stroke:var(--line);stroke-width:2}
+.topo .on{stroke:var(--accent)}
+.topo .node{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.topo .core{fill:var(--accent);stroke:var(--accent)}
+.topo text{fill:var(--muted);font:500 11px "IBM Plex Sans",sans-serif}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+/* BTS */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}
+.panel h3{font-size:1.25rem;margin-bottom:10px}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:6px 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:999px;padding:6px 16px;font-size:.95rem}
+.note{margin-top:22px;color:var(--muted);font-size:.97rem}
+/* CV */
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--accent)}
+.timeline li{margin:0 0 20px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-26px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.timeline b{display:block}
+.timeline span{color:var(--muted);font-size:.95rem}
+.skill{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.dots{letter-spacing:3px;color:var(--accent);white-space:nowrap}
+/* projets */
+.filters{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.filters button{padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .97rem "IBM Plex Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.project{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:8px;margin-bottom:18px}
+.project[data-type="systeme"]{border-left-color:var(--warn)}
+.project summary{cursor:pointer;padding:20px 24px;list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.project summary::-webkit-details-marker{display:none}
+.project summary h3{font-size:1.3rem}
+.tag{font-size:.85rem;padding:3px 12px;border-radius:999px;background:var(--soft)}
+.project[data-type="systeme"] .tag{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+.project .body{padding:0 24px 22px}
+.project .body h4{margin:16px 0 6px;font:700 1rem "Bricolage Grotesque",sans-serif}
+.project .body ul{margin:0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:1px solid var(--line);border-radius:4px;padding:2px 10px;font-size:.88rem;color:var(--muted)}
+.todo{margin-top:16px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:6px;color:var(--muted);font-size:.93rem}
+/* stage */
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:8px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.doc h3{font-size:1.1rem}
+.doc p{margin:0;color:var(--muted);font-size:.96rem;flex:1}
+/* contact */
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px}
+.contact dl{margin:0}
+.contact dt{font-weight:700;margin-top:16px;font-family:"Bricolage Grotesque",sans-serif}
+.contact dd{margin:2px 0 0}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500;font-size:.97rem}
+input,textarea{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);width:100%}
+textarea{min-height:140px;resize:vertical}
+footer{padding:28px 0;color:var(--muted);font-size:.93rem}
+@media (max-width:760px){.hero .wrap,.cv,.contact{grid-template-columns:1fr}.hero{padding-top:40px}section{padding:52px 0}.topo{max-width:380px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="logo" href="#accueil">Sofiane Fernandes</a>
+<nav aria-label="Navigation principale"><ul>
+<li><a href="#bts">BTS SIO SISR</a></li><li><a href="#cv">CV</a></li><li><a href="#projets">Projets</a></li><li><a href="#stage">Stage</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav>
+</div></header>
+
+<main>
+<section class="hero" id="accueil"><div class="wrap">
+<div>
+<h1>Sofiane Fernandes</h1>
+<p class="role">Étudiant en BTS SIO option SISR</p>
+<p>Je me forme à l'administration Linux et Windows Server, aux réseaux et à la supervision, avec un intérêt particulier pour la cybersécurité. Je recherche une alternance pour la rentrée 2027.</p>
+<div class="btns">
+<a class="btn main" href="CV_Sofiane_Fernandes.pdf" download>Télécharger mon CV</a>
+<a class="btn" href="#projets">Voir mes projets</a>
+</div>
+</div>
+<svg class="topo" viewBox="0 0 360 320" role="img" aria-label="Schéma d'un petit réseau : un routeur central relié à un serveur, un pare-feu et deux postes">
+<line class="on" x1="180" y1="160" x2="180" y2="50"/><line class="on" x1="180" y1="160" x2="55" y2="115"/><line x1="180" y1="160" x2="305" y2="115"/>
+<line x1="180" y1="160" x2="75" y2="260"/><line x1="180" y1="160" x2="285" y2="260"/><line x1="75" y1="260" x2="285" y2="260"/>
+<circle class="node" cx="180" cy="50" r="22"/><circle class="node" cx="55" cy="115" r="22"/><circle class="node" cx="305" cy="115" r="22"/>
+<circle class="node" cx="75" cy="260" r="22"/><circle class="node" cx="285" cy="260" r="22"/>
+<circle class="node core" cx="180" cy="160" r="30"/><circle class="node core pulse" cx="180" cy="160" r="30" opacity=".35"/>
+<text x="180" y="165" text-anchor="middle" style="fill:var(--accent-ink)">Routeur</text>
+<text x="180" y="20" text-anchor="middle">Pare-feu</text><text x="55" y="95" text-anchor="middle">Serveur AD</text>
+<text x="305" y="95" text-anchor="middle">Supervision</text><text x="75" y="296" text-anchor="middle">VLAN 10</text><text x="285" y="296" text-anchor="middle">VLAN 20</text>
+</svg>
+</div></section>
+
+<section id="bts"><div class="wrap">
+<h2>Le BTS SIO, option SISR</h2>
+<p class="lead">Le BTS Services informatiques aux organisations (SIO) est un diplôme de niveau bac+2 qui se prépare en deux ans. L'option SISR, Solutions d'infrastructure, systèmes et réseaux, forme à installer, sécuriser et faire évoluer l'infrastructure informatique d'une organisation.</p>
+<ul class="facts"><li>Bac+2 en 2 ans</li><li>Option SISR (l'autre option est SLAM)</li><li>Stages : 10 semaines minimum</li><li>Formation possible en alternance</li></ul>
+<div class="cols">
+<div class="panel"><h3>Ce que j'y apprends</h3><ul>
+<li>Installer et administrer des serveurs Windows et Linux</li><li>Configurer des réseaux : adressage IP, routage, VLAN</li><li>Déployer des services : Active Directory, DNS, DHCP</li><li>Superviser un parc et résoudre des incidents</li><li>Sauvegarder et sécuriser les données</li></ul></div>
+<div class="panel"><h3>Les trois blocs de compétences</h3><ul>
+<li>Support et mise à disposition de services informatiques</li><li>Administration des systèmes et des réseaux</li><li>Cybersécurité des services informatiques</li></ul></div>
+<div class="panel"><h3>Après le diplôme</h3><ul>
+<li>Technicien systèmes et réseaux</li><li>Administrateur systèmes et réseaux junior</li><li>Technicien support et déploiement</li><li>Poursuite d'études : bachelor ou licence professionnelle en cybersécurité, réseaux ou systèmes</li></ul></div>
+</div>
+<p class="note">Je prépare le diplôme au lycée Jean Vilar à Plaisir (2025–2027), en parallèle de la certification Cisco CCNA.</p>
+</div></section>
+
+<section id="cv"><div class="wrap">
+<h2>Mon CV</h2>
+<p class="lead">Étudiant motivé, autonome et rigoureux, je cherche une alternance en systèmes, réseaux et cybersécurité pour la rentrée 2027.</p>
+<div class="btns" style="margin:0 0 34px"><a class="btn main" href="CV_Sofiane_Fernandes.pdf" download>Télécharger le CV (PDF)</a></div>
+<div class="cv">
+<div>
+<h3 style="margin-bottom:18px">Parcours</h3>
+<ul class="timeline">
+<li><b>BTS SIO option SISR</b><span>Lycée Jean Vilar, Plaisir · 2025–2027</span></li>
+<li><b>Certification CCNA (Cisco)</b><span>En préparation, passage prévu avant la fin de l'année scolaire</span></li>
+<li><b>Stage à la Mairie des Mureaux</b><span>Juin–juillet 2026</span></li>
+<li><b>Équipier polyvalent, McDonald's Orgeval</b><span>Depuis août 2025</span></li>
+<li><b>Baccalauréat général</b><span>Spécialités Mathématiques et NSI</span></li>
+</ul>
+</div>
+<div>
+<h3 style="margin-bottom:10px">Compétences</h3>
+<div class="skill"><span>Windows Server, Linux</span><span class="dots" aria-label="4 sur 5">●●●●○</span></div>
+<div class="skill"><span>Supervision et gestion de parc</span><span class="dots" aria-label="4 sur 5">●●●●○</span></div>
+<div class="skill"><span>Active Directory, DNS, DHCP</span><span class="dots" aria-label="4 sur 5">●●●●○</span></div>
+<div class="skill"><span>Support et résolution d'incidents</span><span class="dots" aria-label="4 sur 5">●●●●○</span></div>
+<div class="skill"><span>VirtualBox, VMware, Packet Tracer, Microsoft 365</span><span class="dots" aria-label="4 sur 5">●●●●○</span></div>
+<div class="skill"><span>Réseaux : TCP/IP, routage, commutation</span><span class="dots" aria-label="3 sur 5">●●●○○</span></div>
+<p class="note">Langues : français (langue maternelle), anglais (B2). Centres d'intérêt : guitare, échecs.</p>
+</div>
+</div>
+</div></section>
+
+<section id="projets"><div class="wrap">
+<h2>Mes projets</h2>
+<p class="lead">Les réalisations menées pendant ma formation, classées par domaine. Cliquez sur un projet pour lire sa description.</p>
+<div class="filters" role="group" aria-label="Filtrer les projets">
+<button type="button" data-f="all" aria-pressed="true">Tous</button>
+<button type="button" data-f="reseau" aria-pressed="false">Réseau</button>
+<button type="button" data-f="systeme" aria-pressed="false">Système</button>
+</div>
+
+<details class="project" data-type="reseau" open>
+<summary><h3>Simulation d'un réseau de banque</h3><span class="tag">Réseau</span></summary>
+<div class="body">
+<p>Conception et simulation de l'infrastructure réseau d'une banque avec Cisco Packet Tracer.</p>
+<h4>Ce que j'ai réalisé</h4>
+<ul><li>Conception de l'architecture du réseau</li><li>Configuration des équipements réseau</li><li>Plan d'adressage IP</li><li>Segmentation du réseau en VLAN</li></ul>
+<div class="chips"><span>Cisco Packet Tracer</span><span>VLAN</span><span>Adressage IP</span><span>Routage</span><span>Commutation</span></div>
+<div class="todo">À compléter : ajoutez le schéma du réseau et vos captures de configuration (par exemple dans le dossier <code>images/</code>).</div>
+</div>
+</details>
+
+<details class="project" data-type="systeme">
+<summary><h3>Supervision d'un serveur d'imprimantes</h3><span class="tag">Système</span></summary>
+<div class="body">
+<p>Mise en place d'une solution de supervision du parc d'imprimantes.</p>
+<h4>Ce que j'ai réalisé</h4>
+<ul><li>Suivi de l'état des imprimantes, des alertes et des consommables</li><li>Suivi de la disponibilité du serveur d'impression</li><li>Diagnostic des incidents</li></ul>
+<div class="chips"><span>Supervision</span><span>Gestion de parc</span><span>Serveur d'impression</span><span>Résolution d'incidents</span></div>
+<div class="todo">À compléter : indiquez l'outil de supervision utilisé et ajoutez des captures d'écran du tableau de bord.</div>
+</div>
+</details>
+
+<details class="project" data-type="systeme">
+<summary><h3>Gestion de serveurs Linux et Windows</h3><span class="tag">Système</span></summary>
+<div class="body">
+<p>Installation, configuration et administration de serveurs sous Linux et Windows Server.</p>
+<h4>Ce que j'ai réalisé</h4>
+<ul><li>Gestion des utilisateurs et des droits d'accès</li><li>Configuration des services réseau : Active Directory, DNS, DHCP</li><li>Maintenance, mises à jour et sauvegardes</li></ul>
+<div class="chips"><span>Windows Server</span><span>Linux</span><span>Active Directory</span><span>DNS</span><span>DHCP</span><span>VirtualBox / VMware</span></div>
+<div class="todo">À compléter : ajoutez la distribution Linux, la version de Windows Server et vos procédures d'installation.</div>
+</div>
+</details>
+</div></section>
+
+<section id="stage"><div class="wrap">
+<h2>Stage à la Mairie des Mureaux</h2>
+<p class="lead">Stage de juin à juillet 2026 au sein du service informatique de la mairie. J'y ai découvert le quotidien d'une équipe qui gère le parc informatique et le réseau de la mairie et des écoles de la commune.</p>
+<div class="docs">
+<article class="doc"><h3>Ticketing avec GLPI</h3><p>Prise en charge des demandes des agents via l'outil de ticketing GLPI : lecture et qualification des tickets, suivi de leur avancement, mise à jour des statuts et clôture une fois l'incident résolu. J'ai aussi consulté l'inventaire du parc pour retrouver les équipements concernés.</p></article>
+<article class="doc"><h3>Support utilisateurs</h3><p>Assistance aux agents de la mairie et du personnel des écoles : diagnostic de pannes (poste, imprimante, accès réseau, comptes), dépannage sur place ou à distance, et explications aux utilisateurs pour qu'ils sachent réagir en cas de problème similaire.</p></article>
+<article class="doc"><h3>Gestion de pfSense</h3><p>L'équipe m'a montré le pare-feu pfSense utilisé pour le réseau : interfaces, règles de filtrage et segmentation entre les sites. J'ai compris le rôle de chaque élément et comment l'état du pare-feu est suivi.</p></article>
+<article class="doc"><h3>Gestion de Stormshield</h3><p>L'équipe m'a présenté les pare-feux Stormshield : politique de filtrage, règles de translation et journaux. J'ai compris comment ils assurent la sécurité et la disponibilité de la connexion des écoles et de la mairie.</p></article>
+<article class="doc"><h3>Gestion de la DMZ</h3><p>Le site web de la mairie est hébergé directement sur le serveur de la collectivité. L'équipe m'a présenté la DMZ qui l'accueille et m'a expliqué son fonctionnement : une zone isolée du réseau interne, avec des règles de pare-feu limitant les flux autorisés vers le serveur. J'ai compris comment on peut exposer un site sur Internet sans mettre en danger le réseau de la mairie.</p></article>
+<article class="doc"><h3>Installation de switchs dans les écoles</h3><p>Installation de switchs dans les écoles : mise en place du matériel en baie, câblage, raccordement au réseau de la commune et vérification du bon fonctionnement des postes et des accès après l'intervention.</p></article>
+</div>
+<h3 style="margin:34px 0 4px">Ce que j'en retiens</h3>
+<p>Ce stage m'a montré comment le réseau d'une collectivité est organisé pour relier la mairie et plusieurs écoles tout en restant sécurisé, y compris pour un service exposé sur Internet comme le site de la mairie. J'ai appris à suivre une demande de bout en bout dans un outil de ticketing, à communiquer clairement avec des utilisateurs non techniciens et à comprendre le rôle d'un pare-feu dans un réseau en production.</p>
+<div class="chips"><span>GLPI</span><span>Ticketing</span><span>Support utilisateurs</span><span>pfSense</span><span>Stormshield</span><span>Pare-feu</span><span>DMZ</span><span>Switchs</span><span>Réseau</span></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p class="lead">Je recherche une alternance en systèmes, réseaux et cybersécurité pour la rentrée 2027. Écrivez-moi, je réponds rapidement.</p>
+<div class="contact">
+<dl>
+<dt>E-mail</dt><dd><a href="mailto:sofianefernandes78@gmail.com">sofianefernandes78@gmail.com</a></dd>
+<dt>Téléphone</dt><dd><a href="tel:+33617540963">06 17 54 09 63</a></dd>
+<dt>Formation</dt><dd>BTS SIO SISR, Lycée Jean Vilar, Plaisir</dd>
+<dt>CV</dt><dd><a href="CV_Sofiane_Fernandes.pdf" download>Télécharger en PDF</a></dd>
+</dl>
+<form id="f">
+<label>Votre nom<input name="nom" required autocomplete="name"></label>
+<label>Votre e-mail<input name="mail" type="email" required autocomplete="email"></label>
+<label>Message<textarea name="msg" required></textarea></label>
+<button class="btn main" type="submit">Envoyer le message</button>
+<p class="note" style="margin:0">Le bouton ouvre votre application de messagerie avec le message prêt à envoyer.</p>
+</form>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Sofiane Fernandes · Portfolio BTS SIO option SISR</div></footer>
+
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var f=b.dataset.f;
+    document.querySelectorAll('.project').forEach(function(p){p.hidden=!(f==='all'||p.dataset.type===f)});
+  });
+});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(e.target);
+  var body='Bonjour Sofiane,\n\n'+d.get('msg')+'\n\n'+d.get('nom')+'\n'+d.get('mail');
+  location.href='mailto:sofianefernandes78@gmail.com?subject='+encodeURIComponent('Contact via votre portfolio – '+d.get('nom'))+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
