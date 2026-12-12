@@ -94,6 +94,7 @@ form{display:grid;gap:14px}
 label{display:grid;gap:4px;font-weight:500;font-size:.97rem}
 input,textarea{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);width:100%}
 textarea{min-height:140px;resize:vertical}
+#veille iframe{display:block;width:100%;height:620px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 footer{padding:28px 0;color:var(--muted);font-size:.93rem}
 @media (max-width:760px){.hero .wrap,.cv,.contact{grid-template-columns:1fr}.hero{padding-top:40px}section{padding:52px 0}.topo{max-width:380px}}
 </style>
@@ -102,7 +103,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.93rem}
 <header class="nav"><div class="wrap">
 <a class="logo" href="#accueil">Sofiane Fernandes</a>
 <nav aria-label="Navigation principale"><ul>
-<li><a href="#bts">BTS SIO SISR</a></li><li><a href="#cv">CV</a></li><li><a href="#projets">Projets</a></li><li><a href="#stage">Stage</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#bts">BTS SIO SISR</a></li><li><a href="#cv">CV</a></li><li><a href="#projets">Projets</a></li><li><a href="#stage">Stage</a></li><li><a href="#veille">Veille</a></li><li><a href="#contact">Contact</a></li>
 </ul></nav>
 </div></header>
 
@@ -182,35 +183,42 @@ footer{padding:28px 0;color:var(--muted);font-size:.93rem}
 </div>
 
 <details class="project" data-type="reseau" open>
-<summary><h3>Simulation d'un réseau de banque</h3><span class="tag">Réseau</span></summary>
+<summary><h3>Installation d'un outil de supervision réseau (Zabbix)</h3><span class="tag">Réseau</span></summary>
 <div class="body">
-<p>Conception et simulation de l'infrastructure réseau d'une banque avec Cisco Packet Tracer.</p>
+<p>Mise en place de Zabbix pour surveiller l'état et la disponibilité des serveurs et des équipements d'un réseau.</p>
 <h4>Ce que j'ai réalisé</h4>
-<ul><li>Conception de l'architecture du réseau</li><li>Configuration des équipements réseau</li><li>Plan d'adressage IP</li><li>Segmentation du réseau en VLAN</li></ul>
-<div class="chips"><span>Cisco Packet Tracer</span><span>VLAN</span><span>Adressage IP</span><span>Routage</span><span>Commutation</span></div>
-<div class="todo">À compléter : ajoutez le schéma du réseau et vos captures de configuration (par exemple dans le dossier <code>images/</code>).</div>
+<ul><li>Installation et configuration du serveur Zabbix</li><li>Ajout des hôtes à superviser (serveurs, équipements réseau)</li><li>Mise en place de modèles de supervision, de déclencheurs et d'alertes</li><li>Création de tableaux de bord pour suivre l'état du réseau</li></ul>
+<div class="chips"><span>Zabbix</span><span>Supervision</span><span>SNMP</span><span>Alertes</span><span>Disponibilité réseau</span></div>
 </div>
 </details>
 
 <details class="project" data-type="systeme">
-<summary><h3>Supervision d'un serveur d'imprimantes</h3><span class="tag">Système</span></summary>
+<summary><h3>Installation d'un outil de ticketing (GLPI)</h3><span class="tag">Système</span></summary>
 <div class="body">
-<p>Mise en place d'une solution de supervision du parc d'imprimantes.</p>
+<p>Déploiement de GLPI pour gérer les demandes et les incidents des utilisateurs et suivre le parc informatique.</p>
 <h4>Ce que j'ai réalisé</h4>
-<ul><li>Suivi de l'état des imprimantes, des alertes et des consommables</li><li>Suivi de la disponibilité du serveur d'impression</li><li>Diagnostic des incidents</li></ul>
-<div class="chips"><span>Supervision</span><span>Gestion de parc</span><span>Serveur d'impression</span><span>Résolution d'incidents</span></div>
-<div class="todo">À compléter : indiquez l'outil de supervision utilisé et ajoutez des captures d'écran du tableau de bord.</div>
+<ul><li>Installation et configuration de GLPI sur un serveur</li><li>Création des utilisateurs, des profils et des catégories de tickets</li><li>Saisie et suivi de tickets d'incident et de demande</li><li>Gestion de l'inventaire du parc informatique</li></ul>
+<div class="chips"><span>GLPI</span><span>Ticketing</span><span>Helpdesk</span><span>Inventaire</span><span>Gestion de parc</span></div>
 </div>
 </details>
 
 <details class="project" data-type="systeme">
-<summary><h3>Gestion de serveurs Linux et Windows</h3><span class="tag">Système</span></summary>
+<summary><h3>Gestion des utilisateurs de l'AD par scripting</h3><span class="tag">Système</span></summary>
 <div class="body">
-<p>Installation, configuration et administration de serveurs sous Linux et Windows Server.</p>
+<p>Automatisation de la gestion des comptes Active Directory avec des scripts, pour éviter les manipulations manuelles répétitives.</p>
 <h4>Ce que j'ai réalisé</h4>
-<ul><li>Gestion des utilisateurs et des droits d'accès</li><li>Configuration des services réseau : Active Directory, DNS, DHCP</li><li>Maintenance, mises à jour et sauvegardes</li></ul>
-<div class="chips"><span>Windows Server</span><span>Linux</span><span>Active Directory</span><span>DNS</span><span>DHCP</span><span>VirtualBox / VMware</span></div>
-<div class="todo">À compléter : ajoutez la distribution Linux, la version de Windows Server et vos procédures d'installation.</div>
+<ul><li>Création, modification et désactivation de comptes utilisateurs par script</li><li>Création en masse de comptes à partir d'un fichier CSV</li><li>Gestion des groupes et des unités d'organisation (OU)</li></ul>
+<div class="chips"><span>Active Directory</span><span>Windows Server</span><span>PowerShell</span><span>Scripting</span><span>CSV</span></div>
+</div>
+</details>
+
+<details class="project" data-type="reseau">
+<summary><h3>Gestion des règles pfSense</h3><span class="tag">Réseau</span></summary>
+<div class="body">
+<p>Configuration et gestion du pare-feu pfSense pour filtrer et contrôler les flux entre les différents réseaux.</p>
+<h4>Ce que j'ai réalisé</h4>
+<ul><li>Création et organisation des règles de filtrage par interface</li><li>Autorisation ou blocage de flux selon les besoins</li><li>Vérification du fonctionnement des règles par des tests</li></ul>
+<div class="chips"><span>pfSense</span><span>Pare-feu</span><span>Règles de filtrage</span><span>Sécurité réseau</span></div>
 </div>
 </details>
 </div></section>
@@ -229,6 +237,19 @@ footer{padding:28px 0;color:var(--muted);font-size:.93rem}
 <h3 style="margin:34px 0 4px">Ce que j'en retiens</h3>
 <p>Ce stage m'a montré comment le réseau d'une collectivité est organisé pour relier la mairie et plusieurs écoles tout en restant sécurisé, y compris pour un service exposé sur Internet comme le site de la mairie. J'ai appris à suivre une demande de bout en bout dans un outil de ticketing, à communiquer clairement avec des utilisateurs non techniciens et à comprendre le rôle d'un pare-feu dans un réseau en production.</p>
 <div class="chips"><span>GLPI</span><span>Ticketing</span><span>Support utilisateurs</span><span>pfSense</span><span>Stormshield</span><span>Pare-feu</span><span>DMZ</span><span>Switchs</span><span>Réseau</span></div>
+</div></section>
+
+<section id="veille"><div class="wrap">
+<h2>Veille technologique</h2>
+<p class="lead">Sujet suivi : <b>NIS2 et le renforcement de la cybersécurité des infrastructures</b>. Cette directive européenne impose de nouvelles obligations de sécurité à des milliers d'organisations. En France, le projet de loi Résilience qui la transpose a été adopté en première lecture par l'Assemblée nationale le 17 novembre 2026 (situation au 12 décembre 2026).</p>
+<div class="cols" style="margin-bottom:28px">
+<div class="panel"><h3>Pourquoi ce sujet</h3><ul><li>Il touche directement les administrateurs systèmes et réseaux</li><li>Il concerne aussi les collectivités</li><li>Il relie réglementation et mesures techniques</li></ul></div>
+<div class="panel"><h3>Ce que je suis</h3><ul><li>L'évolution de la loi et ses décrets</li><li>La sécurisation des systèmes et réseaux (segmentation, sauvegardes, gestion des accès)</li><li>La notification des incidents à l'ANSSI</li></ul></div>
+<div class="panel"><h3>Mes sources</h3><ul><li>ANSSI et CERT-FR</li><li>cyber.gouv.fr</li><li>Presse spécialisée (LeMagIT, ZDNet, Silicon.fr)</li></ul></div>
+</div>
+<iframe src="https://www.pearltrees.com/ratonavirus/veille-nis2-bts-sio-sisr/id111444001" title="Ma veille technologique sur NIS2 (collection Pearltrees)" loading="lazy" allowfullscreen></iframe>
+<div class="btns"><a class="btn main" href="https://www.pearltrees.com/ratonavirus/veille-nis2-bts-sio-sisr/id111444001" target="_blank" rel="noopener">Ouvrir ma veille sur Pearltrees</a></div>
+<p class="note">Ma veille est mise à jour régulièrement sur Pearltrees. Si le cadre ci-dessus ne s'affiche pas, ouvrez la collection directement avec le bouton.</p>
 </div></section>
 
 <section id="contact"><div class="wrap">
